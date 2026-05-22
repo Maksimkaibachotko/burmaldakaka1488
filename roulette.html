@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>БУРМАЛДА 🎰</title>
+<link rel="stylesheet" href="roulette.css">
+</head>
+<body>
+
+<!-- INTRO -->
+<div id="screen-intro" class="screen active">
+  <div class="card">
+    <div class="big-emoji">🎰</div>
+    <h1>БУРМАЛДА</h1>
+    <p class="subtitle">10 СПРОБ · ±100 ГРН ЗА КРУТОК</p>
+    <p class="hint">Введи своє ім'я і крути рулетку!</p>
+    <input id="name-input" type="text" maxlength="20" placeholder="ТВОЄ ІМ'Я..." />
+    <button class="btn-primary" onclick="startGame()">🚀 ПОЧАТИ ГРУ</button>
+  </div>
+</div>
+
+<!-- GAME -->
+<div id="screen-game" class="screen">
+  <div class="card">
+    <div class="player-label">🎮 ГРАВЕЦЬ: <b id="player-name"></b></div>
+
+    <div class="stats">
+      <div class="stat-box">
+        <div class="stat-label">СПРОБ</div>
+        <div class="stat-value" id="attempts-left">10</div>
+      </div>
+      <div class="stat-box" id="balance-box">
+        <div class="stat-label">БАЛАНС</div>
+        <div class="stat-value" id="balance-value">+0 ₴</div>
+      </div>
+    </div>
+
+    <div class="wheel-wrapper">
+      <div class="wheel-container">
+        <div id="wheel" class="wheel">
+          <svg width="260" height="260" viewBox="0 0 260 260">
+            <!-- WIN right half -->
+            <path id="win-segment" d="M 130 130 L 130 12 A 118 118 0 1 1 130 248 Z" fill="#00c853"/>
+            <!-- LOSE left half -->
+            <path id="lose-segment" d="M 130 130 L 130 248 A 118 118 0 1 1 130 12 Z" fill="#e53935"/>
+            <!-- Divider -->
+            <line x1="130" y1="12" x2="130" y2="248" stroke="#111" stroke-width="3"/>
+            <!-- WIN text -->
+            <text id="win-name" x="191" y="112" text-anchor="middle" fill="#003300" font-size="13" font-weight="bold" font-family="Courier New, monospace"></text>
+            <text x="191" y="128" text-anchor="middle" fill="#003300" font-size="11" font-family="Courier New, monospace">ВИГРАВ</text>
+            <text x="191" y="146" text-anchor="middle" fill="#004400" font-size="14" font-weight="bold" font-family="Courier New, monospace">+100₴ 🤑</text>
+            <!-- LOSE text -->
+            <text id="lose-name" x="69" y="112" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold" font-family="Courier New, monospace"></text>
+            <text x="69" y="128" text-anchor="middle" fill="#fff" font-size="11" font-family="Courier New, monospace">ПРОГРАВ</text>
+            <text x="69" y="146" text-anchor="middle" fill="#ffcccc" font-size="14" font-weight="bold" font-family="Courier New, monospace">-100₴ 💀</text>
+            <!-- Center -->
+            <circle cx="130" cy="130" r="18" fill="#ffd600" stroke="#111" stroke-width="2"/>
+            <circle cx="130" cy="130" r="7" fill="#111"/>
+          </svg>
+        </div>
+      </div>
+      <div class="arrow"></div>
+    </div>
+
+    <div id="result-banner" class="result-banner hidden"></div>
+
+    <button class="btn-spin" id="spin-btn" onclick="spin()">🎰 КРУТИТИ!</button>
+
+    <div id="history-list" class="history-list"></div>
+  </div>
+</div>
+
+<!-- FINAL -->
+<div id="screen-final" class="screen">
+  <div class="card">
+    <div id="final-emoji" class="big-emoji">🏆</div>
+    <h1>РЕЗУЛЬТАТ</h1>
+    <div id="final-player" class="subtitle"></div>
+    <div class="final-balance-box" id="final-balance-box">
+      <div class="stat-label">ФІНАЛЬНИЙ БАЛАНС</div>
+      <div id="final-balance" class="final-balance-value">+0 ₴</div>
+      <div id="final-verdict" class="verdict"></div>
+    </div>
+    <div class="final-stats">
+      <div class="final-stat win">
+        <div class="stat-label">ВИГРАШІ</div>
+        <div id="final-wins" class="final-stat-value">0</div>
+      </div>
+      <div class="final-stat lose">
+        <div class="stat-label">ПРОГРАШІ</div>
+        <div id="final-losses" class="final-stat-value">0</div>
+      </div>
+    </div>
+    <div id="final-history" class="history-list"></div>
+    <button class="btn-close" onclick="closeGame()">❌ ЗАКРИТИ ГРУ</button>
+  </div>
+</div>
+
+<script src="roulette.js"></script>
+</body>
+</html>
